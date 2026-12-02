@@ -1,0 +1,41 @@
+# Secrets and local settings (never commit)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+build/
+npm-debug.log*
+
+# Local databases, logs and temporary data
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+tmp/
+*.tmp
+_to_delete/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+
+# Claude Code local settings
+.claude/settings.local.json
