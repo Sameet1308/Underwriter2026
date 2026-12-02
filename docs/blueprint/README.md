@@ -20,10 +20,10 @@
 - **Production target:** Microsoft Azure, in the insurer's own tenant (shown in section 6). The prototype itself uses no cloud
 
 ## Open items before submission (due 4 Dec 2026)
-- [ ] Rebuild the .docx with `node build_blueprint.js` and regenerate `blueprint.md` with pandoc. The script has the new scope (2 Dec 2026); the .docx and `blueprint.md` do not yet
-- [ ] Rebuild the diagram with `node build_architecture_pptx.js` (the script now shows the orchestrator calling each agent, not a chain), check it in PowerPoint, and export it as `architecture.png`. Do this before rebuilding the .docx, which embeds the PNG
+- [x] Rebuild the diagram (orchestrator calls each agent, not a chain), the .docx and `blueprint.md` with the new scope (done 2 Dec 2026)
 - [ ] Confirm the 3,000 ADLs a month and 20-minute figures are not client data
-- [ ] Fill in the team name and team members
+- [x] Team name (AI Elites) and members
+- [ ] Add each member's role (and email, if the official template asks for it)
 - [ ] Move the content into LTM's official blueprint template from the Guide page
 - [ ] Confirm the manual baseline times in section 7 (they are assumptions)
 - [ ] Confirm the 95% accuracy target in section 7
