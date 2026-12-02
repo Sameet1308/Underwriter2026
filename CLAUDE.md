@@ -6,7 +6,7 @@ Project guidance for Claude Code and for every team member. Read this first, eve
 - **Event:** ClaudeX Hackathon 2026 (LTM, in partnership with Anthropic).
 - **Idea:** AI Underwriting Decision Assistant. A team of Claude agents prepares each underwriting decision, and an underwriter approves it.
 - **Focus area:** 3, Build the Agentic Enterprise.
-- **Demo flows:** (A) new business triage for small commercial auto, (B) renewal with an adverse decision for personal auto.
+- **Demo flows:** primary, personal auto adverse decisions across new business, mid-term and renewal (renewal shown in full); secondary, small commercial auto submission triage. See `docs/business-scope.md`.
 - **Hosting:** the prototype runs locally on LTM-approved laptops. The production target is Microsoft Azure in the insurer's own tenant.
 - **Stage:** blueprint due 4 Dec 2026. Prototype build is 5 – 21 Jan 2027, if shortlisted.
 

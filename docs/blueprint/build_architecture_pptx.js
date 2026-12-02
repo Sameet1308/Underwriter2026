@@ -98,20 +98,20 @@ zone(Z3[0], Z3[1], "Tools", "MCP servers\nread-only", "DFF3EE", "4FA08D");
 zone(Z4[0], Z4[1], "Data", "encrypted at rest\nprivate endpoints", "E3EEFA", "6A9BD1");
 zone(Z5[0], Z5[1], "Cross services", "security and operations", "E8ECF1", "7B8794");
 
-node(c[0], Y1, "inbox", "6A5BB0", "Work queue", "submissions, renewals");
+node(c[0], Y1, "inbox", "6A5BB0", "Work queue", "routed, by deadline");
 node(c[2], Y1, "magnifier", "6A5BB0", "Review screen", "reasons and citations");
 node(c[4], Y1, "circle_check", "C8891A", "Approval gate", "approve, edit, reject");
 node(c[5], Y1, "chart", "6A5BB0", "KPI dashboard", "from the audit log");
 
-node(c[0], Y2, "sitemap", "B5561C", "Orchestrator", "plans, sequences");
+node(c[0], Y2, "sitemap", "B5561C", "Orchestrator", "plans, routes");
 node(c[1], Y2, "file_import", "D4762C", "Intake", "extracts the\nrisk profile");
 node(c[2], Y2, "scale", "D4762C", "Risk", "checks each\nguideline rule");
-node(c[3], Y2, "gavel", "D4762C", "Decision", "recommends\nthe decision");
+node(c[3], Y2, "gavel", "D4762C", "Decision", "less adverse\noption first");
 node(c[4], Y2, "pen", "D4762C", "Drafting", "notice or\nbroker email");
 node(c[5], Y2, "shield", "2F8F57", "Verification", "isolated check\nof every reason");
 
 [["mail_open", "Submission\ninbox"], ["contract", "Policy\nadmin"], ["car", "Claims\nhistory"], ["id_card", "Driver\nrecords"],
- ["book_open", "Guideline\nsearch"], ["calc", "Rating"], ["signature", "Notice\ntemplates"]]
+ ["book_open", "Guideline\nrules"], ["calc", "Rating"], ["signature", "Notice\ntemplates"]]
   .forEach(([g, l], i) => node(t7[i], Y3, g, "2A8C7A", l, null, 1.08));
 
 const d3 = [5.9, 8.65, 11.4];
@@ -152,12 +152,15 @@ route([[c[4] + 0.12, Y1 - T / 2], [c[4] + 0.12, G0], [11.2, G0], [11.2, UY + T /
 text(11.3, G0 - 0.24, 0.6, 0.18, "refer", { size: 8.5, bold: true, color: "A86A0A", align: "left" });
 route([[c[2] + T / 2, Y1], [c[4] - T / 2, Y1]], { name: "Connector - review to approval" });
 route([[c[0] - 0.12, Z1[1]], [c[0] - 0.12, Y2 - T / 2]], { name: "Connector 2" });
-for (let i = 0; i < 5; i++) route([[c[i] + T / 2, Y2], [c[i + 1] - T / 2, Y2]], { name: "Connector - pipeline" });
+// orchestrator hub: one dispatch bus, an arrow down into each specialist; specialists do not call each other
+const HB = 4.64, drops = [c[1], c[2], c[3], c[4], c[5] - 0.12];
+route([[c[0] + 0.12, Y2 - T / 2], [c[0] + 0.12, HB], [drops[4], HB]], { head: false, name: "Connector - orchestrator bus" });
+drops.forEach((x) => route([[x, HB], [x, Y2 - T / 2]], { name: "Connector - orchestrator calls agent" }));
 route([[c[5] + 0.12, Y2 - T / 2], [c[5] + 0.12, 4.22], [c[2], 4.22], [c[2], Z1[1]]], { name: "Connector 4" });
-route([[c[5] - 0.12, Y2 - T / 2], [c[5] - 0.12, 4.64], [c[0] + 0.12, 4.64], [c[0] + 0.12, Y2 - T / 2]],
-  { color: "2F8F57", dash: "dash", name: "Connector - retry" });
-slide.addShape(pres.ShapeType.rect, { x: 8.0, y: 4.55, w: 1.3, h: 0.18, fill: { color: "FCFDFE" }, line: { color: "FCFDFE", width: 0 } });
-text(8.0, 4.55, 1.3, 0.18, "retry once, then flag", { size: 8, bold: true, color: "2F7D4A" });
+[[(c[1] + c[2]) / 2, "routes, calls each agent", "B5561C"], [(c[3] + c[4]) / 2, "retry once, then flag", "2F7D4A"]].forEach(([mx, s, col]) => {
+  slide.addShape(pres.ShapeType.rect, { x: mx - 0.62, y: HB - 0.09, w: 1.24, h: 0.18, fill: { color: "FCFDFE" }, line: { color: "FCFDFE", width: 0 } });
+  text(mx - 0.62, HB - 0.09, 1.24, 0.18, s, { size: 7.5, bold: true, color: col });
+});
 const B1 = 6.4;
 [1, 2, 3, 4].forEach((i) => route([[c[i], Z2[1]], [c[i], B1]], { head: false, name: "Connector - tool bus" }));
 route([[t7[0], B1], [t7[6], B1]], { head: false, name: "Connector - tool bus" });
@@ -172,7 +175,7 @@ badge(4.68 + 3 * 1.6 - 0.12, Y5 - 0.3, 6, "B85555");
 
 // ------------------------------------------------------------------ flow legend (left column)
 text(0.4, 2.55, 2.0, 0.22, "Flow", { size: 11, bold: true, align: "left" });
-[["Underwriter opens a submission or renewal", 1], ["Case goes to the orchestrator", 1], ["Agents call read-only tools", 1],
+[["A case arrives: new business, mid-term or renewal", 1], ["Case goes to the orchestrator", 1], ["Agents call read-only tools", 1],
  ["Verified recommendation returns with reasons and citations", 2], ["Underwriter approves, edits or rejects", 1],
  ["Every step is written to the audit log", 1]].reduce((y, [s, extra], i) => {
   badge(0.55, y + 0.17, i + 1, i === 5 ? "B85555" : "1F4E79");

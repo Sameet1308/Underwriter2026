@@ -21,6 +21,7 @@ ClaudeXhackathon2026/
 ├── .env.example                   Template for local settings (no real keys)
 ├── .gitignore
 └── docs/
+    ├── business-scope.md          Business scope and flow; team adds points here
     ├── compliance-checklist.md    Checks before every commit, demo and submission
     ├── open-source-declaration.md Libraries, models and assets we must declare
     ├── architecture/              Claude architect playbook: models, fallback, hooks, permissions, subagents
