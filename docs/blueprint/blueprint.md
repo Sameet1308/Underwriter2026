@@ -6,8 +6,8 @@ ClaudeX Hackathon 2026: Blueprint
 
 | **Item** | **Details** |
 |----|----|
-| Team name | \[Team name\] |
-| Team members | \[Name, role, email\]; \[Name, role, email\]; \[Name, role, email\]; \[Name, role, email\] |
+| Team name | AI Elites |
+| Team members | Sameet Dandawate, \[role\]; Prasad Barsode, \[role\]; Rahul Chavan, \[role\]; Suraj Chaudhari, \[role\] |
 | Focus area | 3\. Build the Agentic Enterprise |
 | Industry | Insurance: personal and small commercial auto underwriting (property and casualty sector) |
 | Do you/your team have an Azure subscription? | No |

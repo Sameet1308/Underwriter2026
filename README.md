@@ -44,8 +44,8 @@ Code for the prototype will go in a `src/` folder, and synthetic data in `data/s
 - Declare every library, model and dataset in `docs/open-source-declaration.md`.
 
 ## Team
-- [Team name]
-- [Name, role]; [Name, role]; [Name, role]; [Name, role]
+- **AI Elites**
+- Sameet Dandawate, [role]; Prasad Barsode, [role]; Rahul Chavan, [role]; Suraj Chaudhari, [role]
 
 ## Code origin
 All code in this repository is written for the hackathon. No pre-existing components are included. If that changes, they will be listed here and kept in a separate folder.
