@@ -2,7 +2,8 @@
 
 | File | What it is |
 |---|---|
-| `ClaudeX_Blueprint_AI_Underwriting_Decision_Assistant.docx` | The blueprint to submit |
+| `ClaudeX_Blueprint_Submission_AI_Elites.docx` | **The blueprint to submit**, in LTM's template format |
+| `ClaudeX_Blueprint_AI_Underwriting_Decision_Assistant.docx` | Working version, built by `build_blueprint.js` |
 | `blueprint.md` | Text copy of the same content, for easy reading and searching |
 | `architecture.png` | The architecture diagram (section 6) |
 | `AI_Underwriting_Architecture_editable.pptx` | Editable version of the diagram. Every icon tile is a separate picture |
@@ -24,7 +25,7 @@
 - [ ] Confirm the 3,000 ADLs a month and 20-minute figures are not client data
 - [x] Team name (AI Elites) and members
 - [ ] Add each member's role (and email, if the official template asks for it)
-- [ ] Move the content into LTM's official blueprint template from the Guide page
+- [x] Move the content into LTM's template format (`ClaudeX_Blueprint_Submission_AI_Elites.docx`)
 - [ ] Confirm the manual baseline times in section 7 (they are assumptions)
 - [ ] Confirm the 95% accuracy target in section 7
 - [ ] Confirm whether the Microsoft 365 connector will be used, or the local mock only
