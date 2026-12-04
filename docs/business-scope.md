@@ -3,19 +3,18 @@
 What we cover, what we don't, and why it matters to an insurer. This is a shared working file: add your points in the **Team notes** table at the end. The blueprint (`docs/blueprint/ClaudeX_Blueprint_Submission_AI_Elites.docx`) remains the submitted version.
 
 ## 1. In one line
-Claude agents prepare personal auto adverse decisions across the policy lifecycle, with cited reasons and a less adverse option where one exists. The same engine triages small commercial auto submissions. The underwriter approves every decision.
+Claude agents prepare personal auto adverse decisions across the policy lifecycle, with cited reasons and a less adverse option where one exists. The underwriter approves every decision.
 
 ## 2. Line of business and focus
-| | Primary flow | Secondary flow |
-|---|---|---|
-| **Line** | Personal auto (individuals and households) | Small commercial auto (small business fleets) |
-| **Unit of work** | The **adverse decision letter (ADL)**: any decision against the customer, and the notice that explains it | A broker submission |
-| **Stages** | New business, mid-term review and renewal | New business only |
-| **Role in the story** | The business case: ROI, shadow mode, compliance | Proof of reuse: same engine, new guideline pack. Shows Claude reading messy documents and the Microsoft 365 connector |
-| **Demo depth** | Renewal in full; new business and mid-term short | 1–2 clean submissions, about 2 minutes |
-| **Build priority** | First. Must be flawless | Second. Dropped from the live demo (and described instead) if not solid by 18 Jan 2027 |
+| | Scope |
+|---|---|
+| **Line** | Personal auto (individuals and households) |
+| **Unit of work** | The **adverse decision letter (ADL)**: any decision against the customer, and the notice that explains it |
+| **Stages** | New business, mid-term review and renewal |
+| **Role in the story** | The business case: ROI, shadow mode, compliance |
+| **Demo depth** | Renewal in full; new business and mid-term short |
 
-"Property and casualty" (P&C) is the industry sector. Auto is part of P&C. We do **not** cover property, home, life or health insurance.
+"Property and casualty" (P&C) is the industry sector. Auto is part of P&C. We do **not** cover commercial auto, property, home, life or health insurance. Commercial auto was removed from scope on 4 Dec 2026.
 
 ## 3. Business problems
 | # | Problem | Who feels it |
@@ -27,9 +26,7 @@ Claude agents prepare personal auto adverse decisions across the policy lifecycl
 | 5 | Customers are non-renewed when a less adverse option (excluding a driver, a surcharge) would have kept them | Customers, agents, leadership (retention) |
 | 6 | Guidelines are applied unevenly across underwriters | Managers, compliance |
 | 7 | Regulators expect AI-assisted decisions to be explained, tested and documented (NAIC AI Model Bulletin) | Compliance |
-| 8 | Commercial auto: good broker submissions go unquoted because of capacity, not appetite (about 1 in 9, ISG) | Underwriters, brokers, leadership |
-
-## 4. The enterprise flow (primary: personal auto)
+## 4. The enterprise flow (personal auto)
 How a real insurer runs it, and what our prototype covers.
 **Covered** = built in the prototype. **Mock** = simulated with synthetic data. **Out** = not covered.
 
@@ -61,17 +58,6 @@ How a real insurer runs it, and what our prototype covers.
 Inside the new-business window (60 days in CT, NY and TX), a policy can be cancelled for any lawful, specific reason. After it, mid-term cancellation is allowed only for the reasons the state lists, such as a revoked or suspended licence, fraud or material misrepresentation. Otherwise, mid-term reviews lead to a change or a flag at renewal.
 
 If no permitted notice type and reason is clear, the case stops as **"Cannot determine ADL notice type"**, with the evidence, the flags and the data still needed.
-
-### Secondary flow: small commercial auto new business
-| Step | What happens at an insurer | Prototype |
-|---|---|---|
-| 1. Submission received | The broker emails the application, loss runs, and driver and vehicle schedules | Covered (Microsoft 365 connector or mock inbox) |
-| 2. Intake | Extract the data into a risk profile and flag missing items | Covered |
-| 3. Appetite and guideline check | Is this a business we write? Apply each rule, with a citation | Covered |
-| 4. Prioritization | Rank the submission by appetite fit | Covered |
-| 5. Recommendation | Quote, refer or decline | Covered (recommended; the underwriter decides) |
-| 6. Broker email | Request for missing items | Covered (drafted only) |
-| 7. Clearance, pricing, bind and issue | Duplicate checks, rating, policy issue | Out |
 
 ## 5. Underwriting rules in the guideline pack
 | Category | Examples |
@@ -146,7 +132,7 @@ Net saving    = manual cost − assisted cost
 | Agent cost per case | **Measured from the prototype's audit log** |
 | Target | About 75% less underwriter time per decision |
 
-State the cost basis (onshore or offshore), because it changes the saving. The same formula applies to commercial auto and other underwriting processes.
+State the cost basis (onshore or offshore), because it changes the saving. The same formula applies to other underwriting processes.
 
 Other KPIs: notices sent on time (target 100%), reasons with citations (100%), override rate, complaint rate, and customers kept through a less adverse option.
 
@@ -155,7 +141,7 @@ Other KPIs: notices sent on time (target 100%), reasons with citations (100%), o
 - Sending anything: mail, email, SMS or portal delivery stays with the carrier's systems
 - Final pricing (the carrier's rating engine stays in charge)
 - All 50 states, and legal interpretation of state law
-- Commercial auto renewals and mid-term (roadmap), property, home, life, health
+- Commercial auto, property, home, life, health
 - Credit-based scores and any protected attribute
 - Any real, client or production data
 
@@ -171,8 +157,6 @@ Other KPIs: notices sent on time (target 100%), reasons with citations (100%), o
 | 7 | Deadline awareness | A case close to its notice deadline jumps the queue |
 | 8 | Safe adoption path | Shadow-mode results, including the false-adverse rate |
 | 9 | Net ROI with the measured agent cost | A live dashboard from the audit log |
-| 10 | One engine, two lines | The same agents triage a commercial auto submission with a different guideline pack |
-
 ## 13. Open questions
 - [x] Which 2 to 3 states? CT, NY and TX
 - [x] Exact ADL volume, time and cost figures removed from all documents (3 Dec 2026)

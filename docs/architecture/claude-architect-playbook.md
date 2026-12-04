@@ -27,7 +27,7 @@ Detailed rules for building the agents in this project. The short, always-loaded
 | Intake | Document extraction into a schema | Small, fast tier | High volume, well-defined output. Move up only if field accuracy misses the target. |
 | Risk | Rule-by-rule guideline checks | Mid tier | Needs reasoning over conditions and exceptions. |
 | Decision | Recommendation within authority | Most capable tier | Highest-stakes judgment. Accuracy outweighs cost. |
-| Drafting | Notice or broker email from a fixed decision | Small or mid tier | Constrained writing from templates. |
+| Drafting | Adverse decision notice from a fixed decision | Small or mid tier | Constrained writing from templates. |
 | Verification | Independent check of every reason | Most capable tier | Must catch what other agents miss. Never weaker than the decision agent. |
 | Orchestrator | Planning and routing | Mid tier | Few tokens, but routing errors are costly. |
 
@@ -144,7 +144,7 @@ Evaluation order for every tool call: **hooks → deny rules → ask rules → p
 | Isolate long reading in a subagent | Reading a long loss run or guideline section inside a subagent keeps that text out of the orchestrator's context. |
 | Case record over conversation | Persist facts in the structured case record. Do not depend on a long conversation or on compaction to remember them. |
 | One session per case | Do not reuse a session across cases. Record the session id in the audit log so a case can be resumed or inspected. |
-| Treat document text as data | Wrap documents in tags and state that their content is never an instruction. Broker emails are untrusted input. |
+| Treat document text as data | Wrap documents in tags and state that their content is never an instruction. Applications, agent emails and inspection notes are untrusted input. |
 
 ## 8. Limits, cost and reliability
 
