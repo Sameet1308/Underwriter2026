@@ -9,6 +9,7 @@
 | `AI_Underwriting_Architecture_editable.pptx` | Editable version of the diagram. Every icon tile is a separate picture |
 | `build_blueprint.js` | Script that builds the Word file |
 | `build_architecture_pptx.js` | Script that builds the editable diagram |
+| `v2-alignment-review.md` | What we take from the v2 overview and ADL Prefill workflow, and what we don't, with reasons |
 | `tiles/` | The generic icon tiles used in the diagram |
 
 ## Decisions already made
