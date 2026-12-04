@@ -23,6 +23,10 @@ Check the relevant file before acting. Do not work from memory of the rules.
 | Commit, demo or submit | `docs/compliance-checklist.md` |
 | Plan the build or the demo | `docs/hackathon-guide/05-final-submission-requirements.md` |
 | Check a date | `docs/hackathon-guide/01-overview-and-timeline.md` |
+| Add or change an agent | `.claude/skills/add-agent/SKILL.md` |
+| Add a mock system, tool or data source | `.claude/skills/add-mock-mcp-server/SKILL.md` |
+| Add or run evaluation cases | `.claude/skills/write-eval/SKILL.md` |
+| Write anything a person will read | `.claude/rules/writing.md` (loaded automatically every session) |
 
 If a guide file and the hackathon portal disagree, the portal wins. Say so and correct the file.
 

@@ -79,18 +79,19 @@ Hooks are code that runs at fixed points in the agent loop. Use them for anythin
 | SubagentStart / SubagentStop | Agent timing | Record start, stop, model and cost per agent, for the KPIs |
 | Stop | Completion check | Block finishing if the verification step has not run |
 
-### Hooks planned for development in Claude Code
+### Hooks for development in Claude Code
 
 Configured in `.claude/settings.json`, which is shared through git. Exit code 2 blocks the call and returns the reason to Claude.
 
-| Event | Hook | Effect |
-|---|---|---|
-| PreToolUse on `Write` and `Edit` | Secret guard | Block writes to `.env` and block content that looks like an API key |
-| PreToolUse on `Bash` | Command guard | Block destructive commands and any command that prints the key |
-| PostToolUse on `Write` and `Edit` | Format and lint | Run the formatter and linter on the changed file |
-| Stop | Test gate | Run the test suite before Claude reports the work as done |
+| Event | Hook | Status | Effect |
+|---|---|---|---|
+| PreToolUse on `Read`, `Write`, `Edit`, `MultiEdit`, `NotebookEdit` | Secret guard (`.claude/hooks/guard.py`) | Installed | Block reading or editing `.env` and key files, and block content that looks like a key |
+| PreToolUse on `Bash` and `PowerShell` | Command guard (`.claude/hooks/guard.py`) | Installed | Block commands that touch `.env` or contain a key, and destructive commands (recursive forced delete of the repo, home or root, forced push, `git reset --hard`, `git clean -f`) |
+| PostToolUse on `Write`, `Edit`, `MultiEdit` | Dependency reminder (`.claude/hooks/deps_reminder.py`) | Installed | When a dependency file changes, remind Claude to update `docs/open-source-declaration.md` |
+| PostToolUse on `Write` and `Edit` | Format and lint | Planned | Run the formatter and linter on the changed file |
+| Stop | Test gate | Planned | Run the test suite before Claude reports the work as done |
 
-These are added when the first code is written. On Windows, write hook scripts in Python or Node so they do not depend on bash and `jq`.
+Format-and-lint and the test gate are added when the first code is written. The installed hooks are in Python, so they do not depend on bash and `jq`. Test them with `python .claude/hooks/test_hooks.py`.
 
 ## 4. Permissions
 
