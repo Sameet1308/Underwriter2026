@@ -30,11 +30,11 @@ function tile(cx, cy, glyph, color, label, size = T) {
     altText: `Icon: ${label}`, objectName: `Icon - ${label}` });
 }
 // node with the label under the icon
-function node(cx, cy, glyph, color, label, sub, w = 1.3) {
+function node(cx, cy, glyph, color, label, sub, w = 1.3, size = 10) {
   const name = label.replace(/\n/g, " ");
   tile(cx, cy, glyph, color, name);
   const lh = label.includes("\n") ? 0.36 : 0.19;
-  text(cx - w / 2, cy + 0.39, w, lh, label, { size: 10, bold: true });
+  text(cx - w / 2, cy + 0.39, w, lh, label, { size, bold: true });
   if (sub) text(cx - w / 2, cy + 0.41 + lh, w, sub.includes("\n") ? 0.3 : 0.16, sub, { size: 7.8, color: MUTED });
 }
 // node with the label to the right of the icon
@@ -83,7 +83,7 @@ text(2.9, 11.24, 8, 0.2, "Insurer's Azure tenant  ·  private network  ·  priva
 
 // ------------------------------------------------------------------ grid
 const c = [5.3, 6.64, 7.98, 9.32, 10.66, 12.0];
-const t7 = [0, 1, 2, 3, 4, 5, 6].map((i) => 5.3 + i * 1.117);
+const t9 = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => 5.0 + i * 0.9);
 const UY = 1.45, Z1 = [2.5, 4.0], Z2 = [4.45, 6.15], Z3 = [6.65, 8.05], Z4 = [8.45, 9.85], Z5 = [10.1, 11.12];
 const Y1 = 3.0, Y2 = 5.15, Y3 = 7.15, Y4 = 8.95, Y5 = 10.61;
 
@@ -104,15 +104,16 @@ node(c[4], Y1, "circle_check", "C8891A", "Approval gate", "approve, edit, reject
 node(c[5], Y1, "chart", "6A5BB0", "KPI dashboard", "from the audit log");
 
 node(c[0], Y2, "sitemap", "B5561C", "Orchestrator", "plans, routes");
-node(c[1], Y2, "file_import", "D4762C", "Intake", "extracts the\nrisk profile");
+node(c[1], Y2, "file_import", "D4762C", "Intake", "eligibility gate,\nrisk profile");
 node(c[2], Y2, "scale", "D4762C", "Risk", "checks each\nguideline rule");
 node(c[3], Y2, "gavel", "D4762C", "Decision", "less adverse\noption first");
 node(c[4], Y2, "pen", "D4762C", "Drafting", "notice or\nbroker email");
 node(c[5], Y2, "shield", "2F8F57", "Verification", "isolated check\nof every reason");
 
 [["mail_open", "Submission\ninbox"], ["contract", "Policy\nadmin"], ["car", "Claims\nhistory"], ["id_card", "Driver\nrecords"],
- ["book_open", "Guideline\nrules"], ["calc", "Rating"], ["signature", "Notice\ntemplates"]]
-  .forEach(([g, l], i) => node(t7[i], Y3, g, "2A8C7A", l, null, 1.08));
+ ["clipboard_check", "Vehicle\ninspection"], ["clone", "Similar\ncases"], ["book_open", "Guideline\nrules"], ["calc", "Rating"],
+ ["signature", "Notice\ntemplates"]]
+  .forEach(([g, l], i) => node(t9[i], Y3, g, "2A8C7A", l, null, 0.88, 9));
 
 const d3 = [5.9, 8.65, 11.4];
 node(d3[0], Y4, "folder", "2B7CD3", "Submission documents", "Azure Blob Storage", 2.5);
@@ -125,23 +126,26 @@ node(d3[2], Y4, "book", "5B6B7D", "Guideline pack", "rules, authority, notice te
   .forEach(([g, col, l, s], i) => nodeH(4.68 + i * 1.6, Y5, g, col, l, s, 0.98, 0.5));
 
 // ------------------------------------------------------------------ external column
-nodeH(13.5, Y2, "cloud", "C9643B", "Claude models", "Claude in\nMicrosoft Foundry", 1.5);
+// production path: every model call goes through BlueVerse OneToken, then to Claude
+nodeH(13.5, Y2, "route", "1F4E79", "BlueVerse OneToken", "LTM routing and governance\n(planned for production)", 1.75);
+nodeH(13.5, 6.08, "cloud", "C9643B", "Claude models", "Claude in\nMicrosoft Foundry", 1.5);
 nodeH(13.5, 6.98, "envelope", "2B7CD3", "Microsoft 365", "Outlook, SharePoint", 1.5);
-nodeH(13.5, 7.74, "building", "54657A", "Carrier systems", "policy, claims,\nrating, MVR", 1.5);
+nodeH(13.5, 7.74, "building", "54657A", "Carrier systems", "policy, claims, MVR,\nrating, inspection", 1.5);
 route([[12.75, Y2], [13.5, Y2]], { color: "C9643B", lw: 2.25, both: true, name: "Connector - Claude models" });
+route([[13.5 + T / 2, Y2 + T / 2], [13.5 + T / 2, 6.08 - T / 2]], { color: "C9643B", lw: 2.25, both: true, name: "Connector - OneToken to Claude" });
 route([[12.75, 6.98], [13.5, 6.98]], { both: true, name: "Connector - Microsoft 365" });
 route([[12.75, 7.74], [13.5, 7.74]], { both: true, name: "Connector - carrier systems" });
 
 // prototype note
-box(13.35, 8.75, 2.4, 1.8, { fc: "FFF9EC", ec: "D9A441", lw: 1.25, name: "Prototype note" });
+box(13.35, 8.75, 2.4, 1.85, { fc: "FFF9EC", ec: "D9A441", lw: 1.25, name: "Prototype note" });
 text(13.5, 8.86, 2.1, 0.2, "Hackathon prototype", { size: 10, bold: true, align: "left" });
 slide.addText([
   { text: "Runs on an LTM-approved laptop", options: { bullet: true, breakLine: true } },
-  { text: "Claude API key in place of Foundry", options: { bullet: true, breakLine: true } },
+  { text: "Claude API key, called directly, in place of OneToken and Foundry", options: { bullet: true, breakLine: true } },
   { text: "SQLite and local files in place of the Azure data services", options: { bullet: true, breakLine: true } },
   { text: "Tools are mocks", options: { bullet: true, breakLine: true } },
   { text: "Synthetic data only", options: { bullet: true } },
-], { x: 13.45, y: 9.12, w: 2.22, h: 1.38, margin: 0, isTextBox: true, fontFace: FONT, fontSize: 8.3, color: "4A4034",
+], { x: 13.45, y: 9.12, w: 2.22, h: 1.42, margin: 0, isTextBox: true, fontFace: FONT, fontSize: 8.3, color: "4A4034",
   align: "left", valign: "top", paraSpaceAfter: 3 });
 
 // ------------------------------------------------------------------ flow
@@ -163,14 +167,14 @@ route([[c[5] + 0.12, Y2 - T / 2], [c[5] + 0.12, 4.22], [c[2], 4.22], [c[2], Z1[1
 });
 const B1 = 6.4;
 [1, 2, 3, 4].forEach((i) => route([[c[i], Z2[1]], [c[i], B1]], { head: false, name: "Connector - tool bus" }));
-route([[t7[0], B1], [t7[6], B1]], { head: false, name: "Connector - tool bus" });
-t7.forEach((x) => route([[x, B1], [x, Y3 - T / 2]], { name: "Connector 3" }));
+route([[t9[0], B1], [t9[8], B1]], { head: false, name: "Connector - tool bus" });
+t9.forEach((x) => route([[x, B1], [x, Y3 - T / 2]], { name: "Connector 3" }));
 const B2 = 8.25;
 route([[d3[1], Z3[1]], [d3[1], B2]], { head: false, name: "Connector - data bus" });
 route([[d3[0], B2], [d3[2], B2]], { head: false, name: "Connector - data bus" });
 d3.forEach((x) => route([[x, B2], [x, Y4 - T / 2]], { name: "Connector - data" }));
 
-badge(c[1], G0, 1); badge(c[3], G0, 5); badge(c[0] - 0.12, 4.24, 2); badge(c[3] + 0.67, 4.22, 4); badge((t7[0] + t7[1]) / 2, B1, 3);
+badge(c[1], G0, 1); badge(c[3], G0, 5); badge(c[0] - 0.12, 4.24, 2); badge(c[3] + 0.67, 4.22, 4); badge((t9[0] + t9[1]) / 2, B1, 3);
 badge(4.68 + 3 * 1.6 - 0.12, Y5 - 0.3, 6, "B85555");
 
 // ------------------------------------------------------------------ flow legend (left column)
@@ -187,7 +191,8 @@ slide.addText([
   { text: "No decision is sent without the underwriter", options: { bullet: true, breakLine: true } },
   { text: "Tools cannot bind, issue or send", options: { bullet: true, breakLine: true } },
   { text: "Every reason cites its source", options: { bullet: true, breakLine: true } },
-  { text: "Verification never sees the decision agent's reasoning", options: { bullet: true } },
+  { text: "Verification never sees the decision agent's reasoning", options: { bullet: true, breakLine: true } },
+  { text: "In production, OneToken routes and meters every model call", options: { bullet: true } },
 ], { x: 0.4, y: 7.38, w: 2.1, h: 2.2, margin: 0, isTextBox: true, fontFace: FONT, fontSize: 8.6, color: INK, align: "left",
   valign: "top", paraSpaceAfter: 5 });
 
