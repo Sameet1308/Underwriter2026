@@ -15,8 +15,8 @@ Check the relevant file before acting. Do not work from memory of the rules.
 
 | Before you... | Read |
 |---|---|
-| Change the blueprint | `docs/hackathon-guide/04-blueprint-requirements.md` and `docs/blueprint/README.md` |
-| Design or review a feature | `docs/hackathon-guide/03-claude-native-principles.md` and `docs/blueprint/blueprint.md` |
+| Change the blueprint | `docs/hackathon-guide/04-blueprint-requirements.md` and `docs/blueprint/ClaudeX_Blueprint_Submission_AI_Elites.docx` |
+| Design or review a feature | `docs/hackathon-guide/03-claude-native-principles.md` and `docs/blueprint/ClaudeX_Blueprint_Submission_AI_Elites.docx` |
 | Write agent, tool or prompt code | `.claude/rules/claude-architecture.md` (loaded automatically every session) and the matching section of `docs/architecture/claude-architect-playbook.md` |
 | Install, set up or integrate anything | `docs/hackathon-guide/06-environment-and-data-rules.md` |
 | Add a library, model or dataset | `docs/open-source-declaration.md` (and update it) |
