@@ -25,7 +25,8 @@ ClaudeXhackathon2026/
     ├── compliance-checklist.md    Checks before every commit, demo and submission
     ├── open-source-declaration.md Libraries, models and assets we must declare
     ├── architecture/              Claude architect playbook: models, fallback, hooks, permissions, subagents
-    ├── blueprint/                 The blueprint, the diagram and the scripts that build them
+    ├── blueprint/                 The final blueprint submission (LTM template)
+    ├── design/                    Detailed ADL prefill design (v2) and how it maps to the blueprint
     └── hackathon-guide/           Our reference copy of the hackathon rules
 ```
 
