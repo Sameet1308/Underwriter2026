@@ -34,7 +34,7 @@ Code for the prototype will go in a `src/` folder, and synthetic data in `data/s
 ## Start here
 1. Read `CLAUDE.md`.
 2. Read `docs/hackathon-guide/README.md` for the rules.
-3. Read `docs/blueprint/blueprint.md` for the solution.
+3. Read `docs/blueprint/ClaudeX_Blueprint_Submission_AI_Elites.docx` for the solution.
 4. Use `docs/compliance-checklist.md` before every commit.
 
 ## Rules in one minute

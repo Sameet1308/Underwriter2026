@@ -1,6 +1,6 @@
 # Business scope
 
-What we cover, what we don't, and why it matters to an insurer. This is a shared working file: add your points in the **Team notes** table at the end. The blueprint (`docs/blueprint/blueprint.md`) remains the submitted version.
+What we cover, what we don't, and why it matters to an insurer. This is a shared working file: add your points in the **Team notes** table at the end. The blueprint (`docs/blueprint/ClaudeX_Blueprint_Submission_AI_Elites.docx`) remains the submitted version.
 
 ## 1. In one line
 Claude agents prepare personal auto adverse decisions across the policy lifecycle, with cited reasons and a less adverse option where one exists. The same engine triages small commercial auto submissions. The underwriter approves every decision.

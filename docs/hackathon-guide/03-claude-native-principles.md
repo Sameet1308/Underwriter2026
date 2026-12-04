@@ -15,4 +15,4 @@ A solution should follow all ten. Use this as a review checklist for every featu
 | 9 | Reusability | Keep business logic, tools, context, instructions and orchestration separate. No single giant prompt or skill. |
 | 10 | Measured outcome | The demo shows KPIs and value delivered: touch points reduced, time saved, quality improved, defects reduced, cycle time reduced, cost avoided. |
 
-How our solution applies each one is in section 5 of the blueprint (`docs/blueprint/blueprint.md`).
+How our solution applies each one is in section 5 of the blueprint (`docs/blueprint/ClaudeX_Blueprint_Submission_AI_Elites.docx`).

@@ -21,6 +21,5 @@ The blueprint is a written idea. No code is needed at this stage. It has 9 manda
 Teams without an Azure subscription request a Claude API key by answering these two questions in the template.
 
 ## Our blueprint
-- Submission copy (LTM template format): `docs/blueprint/ClaudeX_Blueprint_Submission_AI_Elites.docx`
-- Text copy: `docs/blueprint/blueprint.md`
-- Status and open items: `docs/blueprint/README.md`
+- The one submission file (LTM template format): `docs/blueprint/ClaudeX_Blueprint_Submission_AI_Elites.docx`
+- Working files (text copy, diagram sources, build scripts, reviews) are kept locally in `archive/`, which is not in the repository.
