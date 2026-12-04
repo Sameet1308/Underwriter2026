@@ -55,10 +55,12 @@ How a real insurer runs it, and what our prototype covers.
 | Stage | Typical triggers | Possible outcomes | Demo depth |
 |---|---|---|---|
 | New business | Application from an agent or direct | Quote, quote with change, refer, decline | Short |
-| Mid-term | New violation, new claim, driver added, misrepresentation found | No action, change at renewal, refer | Short |
+| Mid-term | New violation, new claim, driver added, misrepresentation found, licence revoked | No action, change at renewal, refer, cancellation for a permitted reason | Short |
 | Renewal | Policy enters the review window (for example 90 days before expiry) | Renew, renew with change, refer, non-renew | **Full (main demo)** |
 
-Mid-term cancellation is restricted in most states after the first weeks of a policy, so mid-term reviews usually lead to a change or a flag at renewal, not a cancellation.
+Inside the new-business window (60 days in CT, NY and TX), a policy can be cancelled for any lawful, specific reason. After it, mid-term cancellation is allowed only for the reasons the state lists, such as a revoked or suspended licence, fraud or material misrepresentation. Otherwise, mid-term reviews lead to a change or a flag at renewal.
+
+If no permitted notice type and reason is clear, the case stops as **"Cannot determine ADL notice type"**, with the evidence, the flags and the data still needed.
 
 ### Secondary flow: small commercial auto new business
 | Step | What happens at an insurer | Prototype |
@@ -85,10 +87,12 @@ Mid-term cancellation is restricted in most states after the first weeks of a po
 All values are synthetic and written by the team.
 
 ## 6. Adverse decisions and the notice
-An adverse decision goes against the customer: decline, non-renewal, surcharge or reduced coverage. Mid-term cancellation is out of scope.
+An adverse decision goes against the customer. Notice types: new business decline, cancellation in the new-business window, mid-term cancellation for a permitted reason, non-renewal, and conditional renewal with a surcharge.
+
+Reason codes fall into five categories: driver record, application discrepancy, loss and violation, vehicle report, MVR.
 
 A compliant ADL needs:
-- Specific reasons, not just "underwriting reasons", each mapped to a reason code
+- Specific reasons, not just "underwriting reasons", each mapped to a reason code. The validator rejects generic reasons
 - Only reasons the state permits
 - The effective date and the state's notice period
 - Where the state requires it, the customer's right to contact the state insurance department
@@ -100,7 +104,7 @@ A compliant ADL needs:
 ## 7. States
 - **2 to 3 U.S. states**, with **illustrative** rules (permitted reasons, notice periods, required content). They are not legal advice.
 - Choose states whose rules differ, so the demo shows the notice changing by state without any code change.
-- States: [to be chosen]
+- States: **Connecticut, New York and Texas** (agreed 3 Dec 2026)
 
 ## 8. Users
 | User | Role in the flow |
@@ -147,7 +151,7 @@ State the cost basis (onshore or offshore), because it changes the saving. The s
 Other KPIs: notices sent on time (target 100%), reasons with citations (100%), override rate, complaint rate, and customers kept through a less adverse option.
 
 ## 11. Out of scope
-- Binding, issuing, endorsements, cancellations, billing and claims handling
+- Binding, issuing, endorsements, billing and claims handling. Cancellations for nonpayment or at the insured's request
 - Sending anything: mail, email, SMS or portal delivery stays with the carrier's systems
 - Final pricing (the carrier's rating engine stays in charge)
 - All 50 states, and legal interpretation of state law
@@ -170,7 +174,7 @@ Other KPIs: notices sent on time (target 100%), reasons with citations (100%), o
 | 10 | One engine, two lines | The same agents triage a commercial auto submission with a different guideline pack |
 
 ## 13. Open questions
-- [ ] Which 2 to 3 states?
+- [x] Which 2 to 3 states? CT, NY and TX
 - [x] Exact ADL volume, time and cost figures removed from all documents (3 Dec 2026)
 - [ ] Onshore or offshore cost basis for the ROI?
 - [ ] Confirm the manual baseline times with an underwriting expert

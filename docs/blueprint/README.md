@@ -31,6 +31,7 @@ The submission file, the diagram and `blueprint.md` were updated. The working `.
 | Reason-code check by state; underwriter edits saved | Sections 3.3 and 5.1 |
 | Twelve workflow points (rules set the notice type and dates, three test sets, compliance sign-off and more) | Sections 3.1, 3.2, 6.1, 7.1, 8 |
 | BlueVerse OneToken as the planned production path | Section 1, feature 6, checklist, section 5, cost metric, dependency 6, sources |
+| From the v2 review (see `v2-alignment-review.md`): "Cannot determine" stop status; separate decide and submit steps; states CT, NY, TX; cancellation for permitted reasons; five reason-code categories and no generic reasons; model per task; two new quality KPIs | Sections 1, 3.1, 3.3, 5.1, 6.1, 7.1, 8 |
 | Diagram: nine tools, eligibility gate on Intake, model calls go agents to OneToken to Claude | `architecture.png` and the `.pptx` |
 
 ## Open items before submission (due 4 Dec 2026)
