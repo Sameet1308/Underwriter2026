@@ -23,6 +23,7 @@ ClaudeXhackathon2026/
 └── docs/
     ├── business-scope.md          Business scope and flow; team adds points here
     ├── compliance-checklist.md    Checks before every commit, demo and submission
+    ├── decision-log.md            What was reviewed, decided and changed, by date. Check before editing
     ├── open-source-declaration.md Libraries, models and assets we must declare
     ├── architecture/              Claude architect playbook: models, fallback, hooks, permissions, subagents
     ├── blueprint/                 The final blueprint submission (LTM template)
