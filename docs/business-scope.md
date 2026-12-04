@@ -3,7 +3,7 @@
 What we cover, what we don't, and why it matters to an insurer. This is a shared working file: add your points in the **Team notes** table at the end. The blueprint (`docs/blueprint/ClaudeX_Blueprint_Submission_AI_Elites.docx`) remains the submitted version.
 
 ## 1. In one line
-Claude agents prepare personal auto adverse decisions across the policy lifecycle, with cited reasons and a less adverse option where one exists. The underwriter approves every decision.
+Claude agents prepare personal auto adverse decisions across the policy lifecycle, with cited reasons, after confirming that each adverse fact still applies. The underwriter approves every decision.
 
 ## 2. Line of business and focus
 | | Scope |
@@ -23,7 +23,7 @@ Claude agents prepare personal auto adverse decisions across the policy lifecycl
 | 2 | ADL work is manual and high-volume (thousands a month at a large carrier, several FTEs of work) | Underwriters, leadership |
 | 3 | Reasons in notices are weak or inconsistent, and state rules (permitted reasons, notice periods, required content) are easy to miss | Customers, compliance |
 | 4 | Renewals are reviewed late or only above a threshold, so worsened risks renew | Leadership (loss ratio) |
-| 5 | Customers are non-renewed when a less adverse option (excluding a driver, a surcharge) would have kept them | Customers, agents, leadership (retention) |
+| 5 | Policies are non-renewed on records that should not count: a driver who left the household (often after a divorce), a not-at-fault accident, a violation outside the lookback | Customers, compliance |
 | 6 | Guidelines are applied unevenly across underwriters | Managers, compliance |
 | 7 | Regulators expect AI-assisted decisions to be explained, tested and documented (NAIC AI Model Bulletin) | Compliance |
 ## 4. The enterprise flow (personal auto)
@@ -38,7 +38,7 @@ How a real insurer runs it, and what our prototype covers.
 | 3. Data gathering | Policy record, MVR, claims history (CLUE), prior insurance, vehicle and photo inspection | Covered (mock tools) |
 | 4. Report ordering | The carrier pays per MVR or CLUE report, so it orders only what's needed | Covered (recommendation only) |
 | 5. Guideline check | Apply each rule, with a citation | Covered |
-| 6. Less adverse option | Can excluding a driver, a surcharge or a higher deductible keep the risk in guidelines? | Covered |
+| 6. Adverse fact check | Does each adverse fact still apply? Is the driver still in the household? Was the accident chargeable? Is the violation inside the lookback? Where the state allows it, the underwriter may offer a named-driver exclusion | Covered (exclusion shown to the underwriter as an option only) |
 | 7. Recommendation | A decision with reasons and reason codes | Covered (recommended; the underwriter decides) |
 | 8. Verification | An isolated check of every reason against the sources | Covered |
 | 9. Authority and referral | Above-authority cases go to a manager | Covered |
@@ -73,7 +73,9 @@ If no permitted notice type and reason is clear, the case stops as **"Cannot det
 All values are synthetic and written by the team.
 
 ## 6. Adverse decisions and the notice
-An adverse decision goes against the customer. Notice types: new business decline, cancellation in the new-business window, mid-term cancellation for a permitted reason, non-renewal, and conditional renewal with a surcharge.
+An adverse decision goes against the customer. Notice types: new business decline, cancellation in the new-business window, mid-term cancellation for a permitted reason, and non-renewal.
+
+Premium increases are **not** ADLs. When a policy is re-rated at renewal, the rating system sends the increase notice automatically. Example: a family's price goes up after a speeding ticket. That notice goes out on its own and never reaches the ADL desk.
 
 Reason codes fall into five categories: driver record, application discrepancy, loss and violation, vehicle report, MVR.
 
@@ -134,12 +136,12 @@ Net saving    = manual cost − assisted cost
 
 State the cost basis (onshore or offshore), because it changes the saving. The same formula applies to other underwriting processes.
 
-Other KPIs: notices sent on time (target 100%), reasons with citations (100%), override rate, complaint rate, and customers kept through a less adverse option.
+Other KPIs: notices sent on time (target 100%), reasons with citations (100%), override rate, complaint rate, and wrong adverse decisions avoided.
 
 ## 11. Out of scope
 - Binding, issuing, endorsements, billing and claims handling. Cancellations for nonpayment or at the insured's request
 - Sending anything: mail, email, SMS or portal delivery stays with the carrier's systems
-- Final pricing (the carrier's rating engine stays in charge)
+- Final pricing, premium increases and surcharge notices (the carrier's rating system sends these)
 - All 50 states, and legal interpretation of state law
 - Commercial auto, property, home, life, health
 - Credit-based scores and any protected attribute
@@ -149,7 +151,7 @@ Other KPIs: notices sent on time (target 100%), reasons with citations (100%), o
 | # | What sets us apart | How we show it in the demo |
 |---|---|---|
 | 1 | We cover the regulated end: a compliant ADL, not just triage | A non-renewal notice with cited reasons, reason codes and the correct state content |
-| 2 | Less adverse option first | "Exclude driver 2 instead of non-renewing" |
+| 2 | Adverse facts confirmed first | Divorce case: the ex-spouse's tickets are ignored because they have left the policy, so no wrong non-renewal goes out |
 | 3 | Domain-correct rules | A not-at-fault accident is ignored; a chargeable one counts |
 | 4 | Verified, not just generated | A planted wrong fact is caught and flagged |
 | 5 | Guarantees in code, not prompts | An attempt to send or exceed authority is blocked |

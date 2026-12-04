@@ -16,4 +16,5 @@ The blueprint submission (`docs/blueprint/ClaudeX_Blueprint_Submission_AI_Elites
 | Phase 2 Azure sandbox for the prototype | Not in the prototype | The blueprint declares no Azure subscription and a laptop-only build. Azure is the production target |
 | Step 1 learning loop built in the prototype | Roadmap only | On synthetic history it would only rediscover the patterns we planted. Worth building on real carrier history |
 | Three parallel evidence subagents | One risk agent calls the tools | Fetching evidence is a fixed set of calls with no judgment. Fixed steps run in code |
+| Conditional renewal with a surcharge; "remove the vehicle" as an alternative | Not taken | Premium increases go through the rating channel, not the ADL desk. The AI does not suggest changes to the policy; it confirms each adverse fact still applies. A named-driver exclusion is only shown to the underwriter where the state allows it |
 | PostgreSQL and pgvector in Docker; Next.js | SQLite, React and FastAPI | Docker is not confirmed as approved on LTM laptops. Fewer parts, same function |
