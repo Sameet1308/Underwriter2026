@@ -21,7 +21,7 @@ Claude agents prepare personal auto adverse decisions across the policy lifecycl
 | # | Problem | Who feels it |
 |---|---|---|
 | 1 | Underwriters collect data from several systems (policy, MVR, claims history, prior insurance, inspections) before they can decide | Underwriters |
-| 2 | ADL work is manual and high-volume (assumed about 3,000 a month at a large carrier, about 6 FTEs of work) | Underwriters, leadership |
+| 2 | ADL work is manual and high-volume (thousands a month at a large carrier, several FTEs of work) | Underwriters, leadership |
 | 3 | Reasons in notices are weak or inconsistent, and state rules (permitted reasons, notice periods, required content) are easy to miss | Customers, compliance |
 | 4 | Renewals are reviewed late or only above a threshold, so worsened risks renew | Leadership (loss ratio) |
 | 5 | Customers are non-renewed when a less adverse option (excluding a driver, a surcharge) would have kept them | Customers, agents, leadership (retention) |
@@ -135,15 +135,12 @@ Assisted cost = volume × review minutes ÷ 60 × loaded hourly cost
 Net saving    = manual cost − assisted cost
 ```
 
-Worked example. **All figures are team assumptions**, not data from any carrier:
-| Input | Value |
+| Input | Where it comes from |
 |---|---|
-| ADL volume | 3,000 a month (36,000 a year) |
-| Manual time | About 20 minutes per case (about 12,000 hours a year, about 6 FTEs) |
-| Loaded cost | About $62.50 an hour (about $750K a year in total) |
-| Review time with the assistant | About 5 minutes per case (about $187K a year) |
+| ADL volume, manual time per case, loaded hourly cost | The carrier's own figures. We do not publish example numbers |
+| Review time with the assistant | Measured in the demo |
 | Agent cost per case | **Measured from the prototype's audit log** |
-| **Net saving** | **About $560K a year, minus the agent and platform cost** |
+| Target | About 75% less underwriter time per decision |
 
 State the cost basis (onshore or offshore), because it changes the saving. The same formula applies to commercial auto and other underwriting processes.
 
@@ -174,7 +171,7 @@ Other KPIs: notices sent on time (target 100%), reasons with citations (100%), o
 
 ## 13. Open questions
 - [ ] Which 2 to 3 states?
-- [ ] Confirm the ADL volume and the 20-minute manual time are not from client data, and agree the source to cite
+- [x] Exact ADL volume, time and cost figures removed from all documents (3 Dec 2026)
 - [ ] Onshore or offshore cost basis for the ROI?
 - [ ] Confirm the manual baseline times with an underwriting expert
 - [ ] Microsoft 365 connector or local mock only?

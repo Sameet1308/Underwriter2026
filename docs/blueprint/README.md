@@ -34,7 +34,7 @@ The submission file, the diagram and `blueprint.md` were updated. The working `.
 
 ## Open items before submission (due 4 Dec 2026)
 - [x] Rebuild the diagram (orchestrator calls each agent, not a chain), the .docx and `blueprint.md` with the new scope (done 2 Dec 2026)
-- [ ] Confirm the 3,000 ADLs a month and 20-minute figures are not client data
+- [x] Exact ADL volume, time and cost figures removed from all documents
 - [x] Team name (AI Elites) and members
 - [ ] Add each member's role (and email, if the official template asks for it)
 - [x] Move the content into LTM's template format (`ClaudeX_Blueprint_Submission_AI_Elites.docx`)

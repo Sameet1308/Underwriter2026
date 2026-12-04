@@ -57,10 +57,9 @@ audit trail.
 - **Manual re-keying:** underwriters read and re-key this data by hand
   before they can apply any judgment.
 
-- **High-volume adverse decision work:** we assume a large carrier
-  issues about 3,000 auto adverse decision letters (ADLs) a month, about
-  6 full-time underwriters' worth of work (team assumption, to be
-  validated).
+- **High-volume adverse decision work:** a large carrier issues
+  thousands of auto adverse decision letters (ADLs) a month, several
+  full-time underwriters' worth of work.
 
 - **Uneven rule use:** guidelines and state rules (permitted reasons,
   notice periods, required notice content) are long and change often, so
@@ -334,11 +333,11 @@ and will be validated with underwriting experts.
 
 | **Metric**                             | **Proposed Impact**                                                                                                                                                                                                                                                                                                                                                                        |
 |----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Productivity: effort / processing time | Adverse decision (renewal or mid-term): about 20 min manual → under 5 min of underwriter review (about 75% less). Commercial submission: 60–90 min → under 10 min plus review                                                                                                                                                                                                              |
+| Productivity: effort / processing time | Adverse decision (renewal or mid-term): manual preparation reduced to a short underwriter review (target: about 75% less underwriter time). Commercial submission: 60–90 min → under 10 min plus review                                                                                                                                                                                                              |
 | Manual touch points                    | 15–20 per case (systems opened, fields re-keyed) → 60–70% fewer                                                                                                                                                                                                                                                                                                                            |
 | Quality / accuracy                     | 100% of recommendations carry cited, guideline-based reasons. 95% or higher agreement with underwriter decisions on the labeled test set (shadow mode); false adverse rate near zero; zero reasons the state does not permit; every planted issue caught or flagged                                                                                                                        |
 | Cycle time / MTTR                      | 100% of notices drafted within the state notice deadline; 100% of renewals reviewed before the deadline                                                                                                                                                                                                                                                                                    |
-| Cost                                   | Net saving = manual cost − (review cost + agent cost per case × volume + platform cost). Assumed 3,000 ADLs a month at about 20 min and \$62.50 an hour: about \$750K a year manual, about \$560K a year net of review time, minus the agent and platform cost measured in the demo. Team assumptions, not carrier data. In production, BlueVerse OneToken meters token spend per decision |
+| Cost                                   | Net saving = manual cost − (review cost + agent cost per case × volume + platform cost). Each input (volume, time per case, hourly cost) uses the carrier's own figures; the agent cost per case is measured in the demo. In production, BlueVerse OneToken meters token spend per decision |
 | User satisfaction                      | Specific, clear reasons for policyholders and agents; customers kept through less adverse options; underwriter override rate tracked                                                                                                                                                                                                                                                       |
 | Other                                  | Reusable agents, tools and guideline packs: the commercial auto flow shows a new line needs a new pack, not new code. Adoption path: shadow mode, then assist, then scale                                                                                                                                                                                                                  |
 
@@ -470,8 +469,8 @@ drafts, and a person decides.
 6.  No pre-existing code is reused; all code is written for the
     hackathon.
 
-7.  ADL volume, timing and cost figures are team assumptions, not data
-    from any carrier.
+7.  The ROI formula uses no carrier data; each carrier supplies its own
+    volume, time and cost figures.
 
 ## Sources
 
