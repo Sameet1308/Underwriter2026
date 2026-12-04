@@ -2,7 +2,7 @@
 
 Our entry for the ClaudeX Hackathon 2026 (LTM, in partnership with Anthropic).
 
-A team of Claude agents prepares each underwriting decision: it reads the submission or renewal file, checks it against underwriting guidelines, recommends a decision with cited reasons, and drafts the notice or broker email. A separate agent verifies the work, and the underwriter approves every decision.
+A team of Claude agents prepares each underwriting decision: for personal auto new business, mid-term and renewal, it gathers the case file, checks it against underwriting guidelines and state rules, recommends a decision with cited reasons, and drafts the adverse decision notice. A separate agent verifies the work, and the underwriter approves every decision.
 
 ## Status
 - **Now:** blueprint stage. Submission is due 4 Dec 2026.
