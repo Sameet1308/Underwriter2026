@@ -45,8 +45,8 @@ Review date: 3 Dec 2026. This compares the v2 project overview (ADL Prefill Reco
 | Personal auto only (no commercial auto) | **Keep commercial auto triage as the secondary flow** | The team chose this scope (option C) on 2 Dec. It shows reuse: a new line needs a new guideline pack, not new code. It leaves the live demo if it is not solid by 18 Jan 2027. |
 | A second diagram | **Not in the submission** | The requirements ask for one simple diagram. The v2 diagrams remain useful as build notes. |
 
-## 4. Open points
+## 4. Status and open points
 
-- Agree on item 4 (mid-term cancellation for permitted reasons) before the submission is edited.
+- Items 1 to 7 were applied to the submission on 3 Dec 2026, including item 4 (agreed). Section 1 stays within 250 words.
 - Fill in each member's role.
 - Ask the BlueVerse team to confirm that OneToken can route and meter Claude Agent SDK calls.

@@ -28,7 +28,8 @@ mid-term review and renewal, it gathers the facts through tools, checks
 every guideline rule, looks for a less adverse option such as excluding
 a driver, and recommends a decision. When the outcome is adverse, it
 drafts the notice with cited reasons, the state's required content and
-its notice deadline. The same engine also triages small commercial auto
+its notice deadline. Unclear cases are flagged, not guessed. The same
+engine also triages small commercial auto
 broker submissions, showing that a new line needs a new guideline pack,
 not new code.
 
@@ -131,7 +132,9 @@ recommend a decision with reason codes and draft the notice or broker
 email. An isolated verification agent checks every reason against the
 sources. The underwriter then approves, edits or overrides the
 recommendation in a web workbench. Rules, not Claude, set the notice
-type and every date. After approval, the carrier's existing notice
+type and every date. If no permitted notice type and reason is clear,
+the case stops as "Cannot determine ADL notice type" and shows the data
+still needed. After approval, the carrier's existing notice
 process sends the letter; that step does not change.
 
 **Prototype scope (auto insurance, synthetic data):**
@@ -139,7 +142,8 @@ process sends the letter; that step does not change.
 - **Primary flow, personal auto adverse decisions:** a renewal shown in
   full, from term review to a recommendation with a less adverse option,
   and a non-renewal notice drafted and approved by the underwriter. New
-  business and mid-term cases run on the same engine and are shown
+  business and mid-term cases, including a cancellation for a permitted
+  reason such as a revoked licence, run on the same engine and are shown
   briefly.
 
 - **Secondary flow, commercial auto triage:** a short demonstration on
@@ -149,7 +153,8 @@ process sends the letter; that step does not change.
 - **How a carrier adopts it:** shadow mode first (the agent recommends
   silently and is compared with underwriter decisions), then assisted
   mode once targets are met, then more states and stages. Later, a
-  pattern miner can learn reason patterns from real decision history.
+  pattern miner can learn reason patterns from real decision history,
+  with compliance signing off each pattern version.
 
 ## 3.2 Future-State
 
@@ -173,9 +178,9 @@ deciding.
 | **Feature**                                       | **Details**                                                                                                                                                                                       |
 |---------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 1\. Adverse decision preparation (primary)        | For personal auto new business, mid-term reviews and renewals: gathers the facts, checks every guideline rule, tests less adverse options, shows similar past decisions and recommends a decision |
-| 2\. Compliant notice drafting                     | For declines, surcharges and non-renewals: drafts the notice with specific reasons, reason codes, the state's required content and its notice deadline                                            |
+| 2\. Compliant notice drafting                     | For declines, cancellations, surcharges and non-renewals: drafts the notice with specific reasons, reason codes, the state's required content and its notice deadline                                            |
 | 3\. Commercial auto submission triage (secondary) | Reads broker submissions, builds the risk profile, flags missing information, checks appetite, ranks the submission and drafts a broker email for missing items                                   |
-| 4\. Verification and approval                     | An isolated agent checks every recommendation against the source data and the state-permitted reason codes. The underwriter approves, edits or overrides it, with a reason code                   |
+| 4\. Verification and approval                     | An isolated agent checks every recommendation against the source data and the state-permitted reason codes, and rejects generic reasons. The underwriter approves, edits or overrides it, with a reason code                   |
 | 5\. Shadow mode, audit trail and KPI dashboard    | Logs every step, saves underwriter edits, compares recommendations with underwriter decisions, and shows time saved, cost per case and error rates                                                |
 | 6\. BlueVerse OneToken-ready (production path)    | Each agent declares its model tier and logs tokens and cost per case, so in production its model calls can run through LTM's BlueVerse OneToken for routing, metering and governance              |
 
@@ -279,7 +284,8 @@ alt="High-level architecture of the AI Underwriting Decision Assistant" />
 
 4.  The verification agent checks the work. Verified recommendations go
     to the review screen; failed checks go back to the orchestrator,
-    then to the underwriter if they still fail.
+    then to the underwriter if they still fail. Unclear cases stop as
+    "cannot determine".
 
 5.  The underwriter approves, edits or overrides, with a reason code.
     Edits are saved as differences. Cases above authority are referred
@@ -302,12 +308,18 @@ inbox, policy admin, claims history, driver records, vehicle inspection,
 similar cases, guideline rules, rating stub, notice templates). All
 tools are read-only. Guideline rules are evaluated by a deterministic
 rule tool; Claude supplies the facts and explains the result. A real
-carrier system can replace a mock without changing the agents.
+carrier system can replace a mock without changing the agents. Models
+per task: Claude Haiku for extraction; Claude Sonnet for reasoning,
+drafting and verification; Claude Opus only as an offline evaluation
+judge.
 
 **Controls and approval points:** the eligibility gate, verification
 with one retry, the human approval gate, manager referral above
 authority, guardrail hooks that enforce these rules in code, and the
-audit log. No tool can bind, issue, decline or send anything.
+audit log. No tool can bind, issue, decline or send anything. Deciding
+and submitting are two separate underwriter steps: only the workbench,
+after approval, can hand the request to the existing ADL path, using a
+single-use token that no agent holds.
 
 **Security boundary:** the prototype runs on an LTM-approved laptop.
 Only the Claude API call leaves the machine, and it carries synthetic
@@ -335,7 +347,7 @@ and will be validated with underwriting experts.
 |----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Productivity: effort / processing time | Adverse decision (renewal or mid-term): manual preparation reduced to a short underwriter review (target: about 75% less underwriter time). Commercial submission: 60–90 min → under 10 min plus review                                                                                                                                                                                                              |
 | Manual touch points                    | 15–20 per case (systems opened, fields re-keyed) → 60–70% fewer                                                                                                                                                                                                                                                                                                                            |
-| Quality / accuracy                     | 100% of recommendations carry cited, guideline-based reasons. 95% or higher agreement with underwriter decisions on the labeled test set (shadow mode); false adverse rate near zero; zero reasons the state does not permit; every planted issue caught or flagged                                                                                                                        |
+| Quality / accuracy                     | 100% of recommendations carry cited, guideline-based reasons. 95% or higher agreement with underwriter decisions on the labeled test set (shadow mode); false adverse rate near zero; zero reasons the state does not permit and zero generic reasons; at least 90% of "cannot determine" cases caught; every planted issue caught or flagged                                                                                                                        |
 | Cycle time / MTTR                      | 100% of notices drafted within the state notice deadline; 100% of renewals reviewed before the deadline                                                                                                                                                                                                                                                                                    |
 | Cost                                   | Net saving = manual cost − (review cost + agent cost per case × volume + platform cost). Each input (volume, time per case, hourly cost) uses the carrier's own figures; the agent cost per case is measured in the demo. In production, BlueVerse OneToken meters token spend per decision |
 | User satisfaction                      | Specific, clear reasons for policyholders and agents; customers kept through less adverse options; underwriter override rate tracked                                                                                                                                                                                                                                                       |
@@ -350,7 +362,7 @@ and will be validated with underwriting experts.
 | About 100 synthetic personal auto cases across new business, mid-term and renewal (policies, applications, driver records, claims, prior insurance, inspection reports, agent notes, past decisions)         | Primary flow and similar cases. Planted issues: chargeable and not-at-fault accidents, undisclosed drivers, violations inside and outside lookback periods, notice deadlines close to expiry |
 | About 10 synthetic small commercial auto submissions (ACORD-style applications, loss runs, driver and vehicle schedules, broker emails)                                                                      | Secondary flow: submission triage, with planted issues (missing data, out-of-appetite risks, conflicting values)                                                                             |
 | Synthetic guideline packs for personal and commercial auto (appetite, eligibility, accident and violation rules with lookback periods, less adverse options, referral rules, authority levels, reason codes) | Rules the agents check and cite                                                                                                                                                              |
-| Notice templates and illustrative state rules for two or three states (permitted reasons, notice periods, required content)                                                                                  | Drafting compliant notices                                                                                                                                                                   |
+| Notice templates and illustrative state rules for Connecticut, New York and Texas (notice types, permitted reasons, notice periods, required content), and reason codes in five categories: driver record, application discrepancy, loss and violation, vehicle report, MVR                                                                                  | Drafting compliant notices                                                                                                                                                                   |
 | Labeled answer key in three sets: typical cases, cases that should be kept, and expert-written edge cases                                                                                                    | Shadow-mode tests: agreement, false adverse rate, no non-permitted reasons                                                                                                                   |
 
 All data is synthetic and created by the team. No client, production,
@@ -407,11 +419,11 @@ drafts, and a person decides.
 | Harmful / inappropriate content   | Unprofessional or misleading notices         | Notices built from approved templates; every outbound message reviewed by the underwriter                                                                                                                                                                                                                                                                                        |
 | Bias and fairness                 | Unfair treatment of applicants               | Protected attributes (such as race, religion or national origin) never used; credit-based scores left out; possible proxies flagged; similar past decisions are shown for reference only; no adverse recommendation on age or inexperience alone; outcomes tested on the synthetic set for consistency                                                                           |
 | Human oversight                   | Automated decisions without review           | Approval gate for every decision and every outbound message; approve, edit or override with a reason code; manager escalation; a less adverse option considered first                                                                                                                                                                                                            |
-| Tool / action safety              | Unintended binding, declining or sending     | All tools read-only; no bind, issue, decline or send actions exist. Document and note text is treated as data, never as instructions                                                                                                                                                                                                                                             |
+| Tool / action safety              | Unintended binding, declining or sending     | All tools read-only; no bind, issue, decline or send actions exist. Only the workbench calls the ADL path hand-off, after the underwriter submits. Document and note text is treated as data, never as instructions                                                                                                                                                                                                                                             |
 | Auditability                      | Decisions that cannot be explained later     | Step-level log: inputs, tools called, reasons, verifier result, approver, final decision                                                                                                                                                                                                                                                                                         |
 | Policy / regulatory compliance    | Non-compliant adverse decisions              | Supports NAIC AI Model Bulletin documentation. Only state-permitted reasons; not-at-fault accidents never used; FCRA consumer-report content when driver or claims history reports are used; notice periods from templates (illustrative in the prototype, owned by carrier compliance in production). Compliance signs off each new guideline pack, prompt and template version |
 | Error monitoring                  | Harmful false adverse decisions              | Shadow mode measures the false adverse rate before go-live; underwriter overrides are recorded with reason codes and reviewed; a switch per state and decision type returns work to manual                                                                                                                                                                                       |
-| Others: failure handling          | Guessing when data is missing                | If a tool fails or data is missing, the agent stops and flags the case                                                                                                                                                                                                                                                                                                           |
+| Others: failure handling          | Guessing when data is missing                | If a tool fails or data is missing, the agent stops and flags the case as "Cannot determine ADL notice type"                                                                                                                                                                                                                                                                                                           |
 
 ## Human-in-the-Loop Approach
 
