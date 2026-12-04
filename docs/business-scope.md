@@ -38,7 +38,7 @@ How a real insurer runs it, and what our prototype covers.
 | 3. Data gathering | Policy record, MVR, claims history (CLUE), prior insurance, vehicle and photo inspection | Covered (mock tools) |
 | 4. Report ordering | The carrier pays per MVR or CLUE report, so it orders only what's needed | Covered (recommendation only) |
 | 5. Guideline check | Apply each rule, with a citation | Covered |
-| 6. Adverse fact check | Does each adverse fact still apply? Is the driver still in the household? Was the accident chargeable? Is the violation inside the lookback? Where the state allows it, the underwriter may offer a named-driver exclusion | Covered (exclusion shown to the underwriter as an option only) |
+| 6. Adverse fact check | Does each adverse fact still apply? Is the driver still listed on the review date, not excluded or removed (from the policy system)? Was the accident chargeable? Is the violation inside the lookback? Where the state allows it, the underwriter may offer a named-driver exclusion | Covered (exclusion shown to the underwriter as an option only) |
 | 7. Recommendation | A decision with reasons and reason codes | Covered (recommended; the underwriter decides) |
 | 8. Verification | An isolated check of every reason against the sources | Covered |
 | 9. Authority and referral | Above-authority cases go to a manager | Covered |
